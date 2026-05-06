@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Programación II</title>
+    <!-- Asegúrate de que esta ruta coincida con la ubicación de tu archivo CSS -->
+    <link rel="stylesheet" href="/stylesheets/dashboard.css">
+</head>
+<body>
+
+    <!-- NAV REUTILIZADO DEL LOGIN -->
+    <nav class="logo">
+        <div>
+            <h1>PROGRAMACIÓN II<span> - SECCIÓN 5 </span></h1>
+        </div>
+        <ul class="link">
+            <li><a href="#Integrantes">Integrantes</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Gestor de Tareas</h1>
+            <p>
+                Bienvenido al sistema. Aquí puedes organizar tus pendientes, 
+                editarlos y realizar un seguimiento de tu progreso.
+            </p>
+        </header>
+
+        <section class="form-container">
+            <h3>Crear Nueva Tarea</h3>
+            <form action="/tasks/add" method="POST">
+                <div class="input-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="description">Descripción</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+                
+                <button type="submit">Guardar Tarea</button>
+            </form>
+        </section>
+
+        <section class="tasks-container">
+            <h3>Lista de Pendientes</h3>
+            <% if (tasks.length === 0) { %>
+                <p>No hay tareas registradas.</p>
+            <% } else { %>
+                <div class="task-list">
+                    <% tasks.forEach(task => { %>
+                        <div class="task-item <%= task.completed ? 'completed' : '' %>">
+                            <div class="task-content">
+                                <strong><%= task.title %></strong>
+                                <p><%= task.description %></p>
+                            </div>
+                            <div class="task-actions">
+                                <a href="/tasks/toggle/<%= task.id %>" class="btn-toggle">
+                                    <%= task.completed ? 'Desmarcar' : 'Completar' %>
+                                </a>
+                                <a href="/tasks/delete/<%= task.id %>" class="btn-delete">Eliminar</a>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+            
+            <div class="logout-container">
+                <a href="/logout" class="btn-logout">
+                 Cerrar Sesión
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER REUTILIZADO DEL LOGIN -->
+    <footer class="footer-info" id="Integrantes">
+        <p><strong>Ing. Gabriel Torres</strong> - C.I: 32.456.758</p>
+        <p><strong>Ing. Luis España</strong> - C.I: 32.253.603</p>
+    </footer>
+
+</body>
+</html>
